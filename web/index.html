@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tech Consultant</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+    body { margin: 0; background: #0b1220; color: #e7edf7; }
+    main { max-width: 1100px; margin: auto; padding: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    section { background: #121c2e; border: 1px solid #26364f; border-radius: 12px; padding: 16px; }
+    textarea, input { width: 100%; box-sizing: border-box; background: #0b1220; color: white; border: 1px solid #384967; border-radius: 8px; padding: 10px; margin: 8px 0; }
+    textarea { min-height: 100px; }
+    button { background: #3b82f6; color: white; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+    button.secondary { background: #334155; }
+    pre { white-space: pre-wrap; background: #070d18; padding: 12px; border-radius: 8px; max-height: 260px; overflow: auto; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AI Tech Consultant</h1>
+  <p>Knowledge Brain → Inbox Agent → Meeting to Scope</p>
+  <div class="grid">
+    <section>
+      <h2>1. Knowledge Brain</h2>
+      <input id="kbLimit" type="number" value="20" min="1" max="100">
+      <button onclick="ingest()">Ingest pages</button>
+      <textarea id="question" placeholder="Ask about the help center"></textarea>
+      <button onclick="answer()">Ask</button>
+      <pre id="kbOutput">Ready</pre>
+    </section>
+    <section>
+      <h2>2. Inbox Agent</h2>
+      <input id="emailSubject" value="Refund request">
+      <textarea id="emailBody">I was charged twice. Please explain the refund process.</textarea>
+      <button onclick="draftEmail()">Draft reply</button>
+      <button class="secondary" onclick="approveEmail()">Approve unchanged</button>
+      <pre id="emailOutput">Ready</pre>
+    </section>
+    <section>
+      <h2>3. Meeting to Scope</h2>
+      <textarea id="transcript">Client wants better search, a payment dashboard, and email follow-up. Custom code is only needed if settings cannot solve it.</textarea>
+      <button onclick="analyzeMeeting()">Build scope</button>
+      <button class="secondary" onclick="approveMeeting()">Approve</button>
+      <pre id="scopeOutput">Ready</pre>
+    </section>
+  </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

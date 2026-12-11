@@ -1,0 +1,15 @@
+{
+  "name": "ai-tech-consultant",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix task2 && pip install -r task1/requirements.txt -r task3/requirements.txt",
+    "start": "concurrently -k -n UI,KB,INBOX,SCOPE -c cyan,blue,magenta,green \"node web/server.js\" \".venv\\Scripts\\python.exe -m uvicorn task1.app:app --host 127.0.0.1 --port 8001\" \"npm --prefix task2 start\" \".venv\\Scripts\\python.exe -m uvicorn task3.app:app --host 127.0.0.1 --port 8003\"",
+    "test": "python -m pytest task1/tests task3/tests && npm --prefix task2 test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
