@@ -58,7 +58,7 @@ init_db()
 
 
 def tokenise(text: str):
-    return re.findall(r"[a-Za-z0-9]+", text.lower())
+    return re.findall(r"[a-z0-9]+", text.lower())
 
 
 def content_hash(title: str, content: str):
